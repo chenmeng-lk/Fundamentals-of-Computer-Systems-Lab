@@ -1,0 +1,37 @@
+ 编译
+ gcc -g -fno-stack-protector -no-pie bufbomb.c buf.c support.c -o bufbomb -D U4
+另外，从关卡3开始要执行栈内的攻击指令，因此需要在编译时允许执行栈内的指令。编译指令如下：
+ gcc -g -D U4 -fno-stack-protector -no-pie -fcf-protection=none -z execstack bufbomb.c buf.c support.c -o bufbomb
+
+ 
+ 直接运行
+./bufbomb U202215494 smoke_hex.txt 0
+./bufbomb U202215494 fizz_hex.txt 1
+./bufbomb U202215494 bang_hex.txt 2
+./bufbomb U202215494 boom_hex.txt 3
+
+
+ gdb bufbomb
+ 第一关
+ run U202215494 smoke_hex.txt 0
+ 第二关
+ run U202215494 fizz_hex.txt 1
+ 第三关
+ run U202215494 bang_hex.txt 2
+ 编译
+gcc -c bang.s
+objdump -d bang.o
+第4关
+run U202215494 boom_hex.txt 3
+gcc -c boom.s
+objdump -d boom.o
+
+
+
+ 0：没有随机化，即关闭ASLR
+1：保留的随机化，即共享库、栈、mmap()以及VSDO将被随机化
+2：完全的随机化，在1的基础上，通过brk()分配的内存空间也将随机化
+ sudo sh -c 'echo 0 >/proc/sys/kernel/randomize_va_space'
+
+
+ 
